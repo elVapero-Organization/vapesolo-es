@@ -2526,3 +2526,54 @@ footer.site-footer {
         flex-direction: column;
     }
 }
+
+/* ===== MODEL CARDS ===== */
+.artwork-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.model-copy {
+    margin-bottom: 18px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.artwork-card .btn-bid {
+    margin-top: auto;
+}
+
+/* Keep headings clear of the fixed header */
+section[id],
+h2[id] {
+    scroll-margin-top: 170px;
+}
+
+@media (max-width: 1024px) {
+    .hero {
+        padding-top: 175px;
+    }
+}
+
+/* width/height attributes only reserve space; CSS keeps the real 16:9 shape */
+img[width="1200"][height="675"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.article-body ol {
+    margin: 0 0 20px 22px;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.7;
+}
+
+.article-body ol li {
+    margin-bottom: 8px;
+}
+
+.text-link {
+    color: var(--cyan);
+}

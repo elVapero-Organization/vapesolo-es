@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const collectionUrl = 'https://www.elvapero.es/collections/Vapsolo-vapes-desechables';
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     const warnDiv = document.querySelector('.warn');
@@ -7,8 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const yesBtn = document.getElementById('yesBtn');
     const noBtn = document.getElementById('noBtn');
     const header = document.querySelector('.header');
-    const bottomPromo = document.getElementById('bottomPromo');
-    const intentPromo = document.getElementById('intentPromo');
     const stickyMobileCta = document.getElementById('stickyMobileCta');
     const stickyCtaClose = document.getElementById('stickyCtaClose');
 
@@ -112,7 +109,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         handleStickyCta();
-        handleMobileIntent();
         lastScroll = currentScroll;
     }, { passive: true });
 
@@ -229,78 +225,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    let bottomPromoTimer;
-    function showBottomPromo() {
-        if (!bottomPromo || isAgeModalOpen()) {
-            scheduleBottomPromo(4000);
-            return;
-        }
-        const dismissedUntil = Number(safeGet(sessionStorage, 'bottomPromoDismissedUntil') || 0);
-        if (Date.now() < dismissedUntil) {
-            scheduleBottomPromo(Math.max(dismissedUntil - Date.now(), 4000));
-            return;
-        }
-        bottomPromo.classList.add('active');
-        bottomPromo.setAttribute('aria-hidden', 'false');
-    }
-
-    function hideBottomPromo() {
-        if (!bottomPromo) return;
-        bottomPromo.classList.remove('active');
-        bottomPromo.setAttribute('aria-hidden', 'true');
-        safeSet(sessionStorage, 'bottomPromoDismissedUntil', String(Date.now() + 45000));
-        scheduleBottomPromo(45000);
-    }
-
-    function scheduleBottomPromo(delay) {
-        if (!bottomPromo) return;
-        window.clearTimeout(bottomPromoTimer);
-        bottomPromoTimer = window.setTimeout(showBottomPromo, delay);
-    }
-
-    document.querySelectorAll('[data-close-promo]').forEach((button) => {
-        button.addEventListener('click', hideBottomPromo);
-    });
-
-    scheduleBottomPromo(7000);
-
-    function showIntentPromo() {
-        if (!intentPromo || isAgeModalOpen() || safeGet(sessionStorage, 'intentPromoShown') === 'true') return;
-        safeSet(sessionStorage, 'intentPromoShown', 'true');
-        intentPromo.classList.add('active');
-        intentPromo.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeIntentPromo() {
-        if (!intentPromo) return;
-        intentPromo.classList.remove('active');
-        intentPromo.setAttribute('aria-hidden', 'true');
-    }
-
-    document.addEventListener('mouseleave', (event) => {
-        if (window.innerWidth > 768 && event.clientY <= 0) {
-            showIntentPromo();
-        }
-    });
-
-    function handleMobileIntent() {
-        if (window.innerWidth > 768 || safeGet(sessionStorage, 'intentPromoShown') === 'true') return;
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        if (scrollable > 0 && window.scrollY / scrollable >= 0.65) {
-            showIntentPromo();
-        }
-    }
-
-    document.querySelectorAll('[data-close-intent]').forEach((button) => {
-        button.addEventListener('click', closeIntentPromo);
-    });
-
-    if (intentPromo) {
-        intentPromo.addEventListener('click', (event) => {
-            if (event.target === intentPromo) closeIntentPromo();
-        });
-    }
-
     let stickyClosed = false;
     function handleStickyCta() {
         if (!stickyMobileCta || stickyClosed || window.innerWidth > 768 || isAgeModalOpen()) return;
@@ -316,9 +240,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    document.querySelectorAll('a[href="' + collectionUrl + '"]').forEach((link) => {
-        link.setAttribute('rel', 'noopener');
-    });
 
     const yearSpan = document.getElementById('year');
     if (yearSpan) {
